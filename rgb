@@ -1,0 +1,74 @@
+// Common Cathode RGB LED Control using Serial Monitor
+// R -> Red ON
+// G -> Green ON
+// B -> Blue ON
+// O -> All OFF
+
+const int RED_PIN   = 2;
+const int GREEN_PIN = 3;
+const int BLUE_PIN  = 4;
+
+char command;
+
+void setup()
+{
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+
+  // Initially turn OFF all LEDs
+  digitalWrite(RED_PIN, LOW);
+  digitalWrite(GREEN_PIN, LOW);
+  digitalWrite(BLUE_PIN, LOW);
+
+  Serial.begin(9600);
+
+  Serial.println("=== RGB LED Control ===");
+  Serial.println("R - RED ON");
+  Serial.println("G - GREEN ON");
+  Serial.println("B - BLUE ON");
+  Serial.println("O - ALL OFF");
+}
+
+void loop()
+{
+  if (Serial.available() > 0)
+  {
+    command = toupper(Serial.read());
+
+    switch (command)
+    {
+      case 'R':
+        digitalWrite(RED_PIN, HIGH);
+        digitalWrite(GREEN_PIN, LOW);
+        digitalWrite(BLUE_PIN, LOW);
+        Serial.println("RED LED ON");
+        break;
+
+      case 'G':
+        digitalWrite(RED_PIN, LOW);
+        digitalWrite(GREEN_PIN, HIGH);
+        digitalWrite(BLUE_PIN, LOW);
+        Serial.println("GREEN LED ON");
+        break;
+
+      case 'B':
+        digitalWrite(RED_PIN, LOW);
+        digitalWrite(GREEN_PIN, LOW);
+        digitalWrite(BLUE_PIN, HIGH);
+        Serial.println("BLUE LED ON");
+        break;
+
+      case 'O':
+        digitalWrite(RED_PIN, LOW);
+        digitalWrite(GREEN_PIN, LOW);
+        digitalWrite(BLUE_PIN, LOW);
+        Serial.println("ALL LEDs OFF");
+        break;
+
+      default:
+        Serial.println("Invalid Command");
+        break;
+    }
+  }
+}
